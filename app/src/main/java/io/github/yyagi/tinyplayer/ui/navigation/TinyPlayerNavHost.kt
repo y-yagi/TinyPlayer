@@ -38,7 +38,12 @@ fun TinyPlayerNavHost(
     NavHost(navController = navController, startDestination = Destinations.LIBRARY, modifier = modifier) {
         composable(Destinations.LIBRARY) {
             val viewModel: LibraryViewModel = viewModel(
-                factory = LibraryViewModel.factory(context, container.songRepository, container.playlistRepository),
+                factory = LibraryViewModel.factory(
+                    context,
+                    container.songRepository,
+                    container.playlistRepository,
+                    container.bookmarkRepository,
+                ),
             )
             LibraryScreen(
                 viewModel = viewModel,
@@ -49,7 +54,12 @@ fun TinyPlayerNavHost(
 
         composable(Destinations.ARTISTS) {
             val viewModel: LibraryViewModel = viewModel(
-                factory = LibraryViewModel.factory(context, container.songRepository, container.playlistRepository),
+                factory = LibraryViewModel.factory(
+                    context,
+                    container.songRepository,
+                    container.playlistRepository,
+                    container.bookmarkRepository,
+                ),
             )
             ArtistsScreen(
                 viewModel = viewModel,
@@ -65,7 +75,12 @@ fun TinyPlayerNavHost(
         ) { backStackEntry ->
             val artist = backStackEntry.arguments?.getString("artist").orEmpty()
             val viewModel: LibraryViewModel = viewModel(
-                factory = LibraryViewModel.factory(context, container.songRepository, container.playlistRepository),
+                factory = LibraryViewModel.factory(
+                    context,
+                    container.songRepository,
+                    container.playlistRepository,
+                    container.bookmarkRepository,
+                ),
             )
             ArtistDetailScreen(
                 artist = artist,
@@ -78,7 +93,12 @@ fun TinyPlayerNavHost(
 
         composable(Destinations.ALBUMS) {
             val viewModel: LibraryViewModel = viewModel(
-                factory = LibraryViewModel.factory(context, container.songRepository, container.playlistRepository),
+                factory = LibraryViewModel.factory(
+                    context,
+                    container.songRepository,
+                    container.playlistRepository,
+                    container.bookmarkRepository,
+                ),
             )
             AlbumsScreen(
                 viewModel = viewModel,
@@ -94,7 +114,12 @@ fun TinyPlayerNavHost(
         ) { backStackEntry ->
             val album = backStackEntry.arguments?.getString("album").orEmpty()
             val viewModel: LibraryViewModel = viewModel(
-                factory = LibraryViewModel.factory(context, container.songRepository, container.playlistRepository),
+                factory = LibraryViewModel.factory(
+                    context,
+                    container.songRepository,
+                    container.playlistRepository,
+                    container.bookmarkRepository,
+                ),
             )
             AlbumDetailScreen(
                 album = album,

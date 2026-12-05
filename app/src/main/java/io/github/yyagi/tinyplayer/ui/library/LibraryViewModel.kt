@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.github.yyagi.tinyplayer.data.db.BookmarkRepository
 import io.github.yyagi.tinyplayer.data.db.PlaylistEntity
 import io.github.yyagi.tinyplayer.data.db.PlaylistRepository
 import io.github.yyagi.tinyplayer.data.song.Song
@@ -17,6 +18,7 @@ class LibraryViewModel(
     private val appContext: Context,
     private val songRepository: SongRepository,
     private val playlistRepository: PlaylistRepository,
+    private val bookmarkRepository: BookmarkRepository,
 ) : ViewModel() {
     val songs: StateFlow<List<Song>> = songRepository.songs
     val isLoading: StateFlow<Boolean> = songRepository.isLoading
@@ -46,15 +48,28 @@ class LibraryViewModel(
 
     fun onSongDeleted(songId: Long) {
         songRepository.removeFromCache(songId)
-        viewModelScope.launch { playlistRepository.removeSongEverywhere(songId) }
+        viewModelScope.launch {
+            playlistRepository.removeSongEverywhere(songId)
+            bookmarkRepository.deleteBookmarksForSong(songId)
+        }
     }
 
     companion object {
-        fun factory(context: Context, songRepository: SongRepository, playlistRepository: PlaylistRepository) =
+        fun factory(
+            context: Context,
+            songRepository: SongRepository,
+            playlistRepository: PlaylistRepository,
+            bookmarkRepository: BookmarkRepository,
+        ) =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return LibraryViewModel(context.applicationContext, songRepository, playlistRepository) as T
+                    return LibraryViewModel(
+                        context.applicationContext,
+                        songRepository,
+                        playlistRepository,
+                        bookmarkRepository,
+                    ) as T
                 }
             }
     }

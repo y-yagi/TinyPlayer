@@ -11,4 +11,8 @@ class BookmarkRepository(private val bookmarkDao: BookmarkDao) {
     suspend fun deleteBookmark(id: Long) {
         bookmarkDao.delete(id)
     }
+
+    suspend fun deleteBookmarksForSong(songId: Long) {
+        bookmarkDao.deleteForSong(songId)
+    }
 }
