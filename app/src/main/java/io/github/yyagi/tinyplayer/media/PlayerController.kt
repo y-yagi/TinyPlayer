@@ -250,6 +250,12 @@ class PlayerController(
         saveCurrentPosition(target)
     }
 
+    /** Starts the current song from [positionMs], e.g. from a bookmark. */
+    fun playFrom(positionMs: Long) {
+        seekTo(positionMs)
+        controller?.play()
+    }
+
     fun seekBy(deltaMs: Long) {
         val controller = controller ?: return
         val duration = controller.duration.takeIf { it != C.TIME_UNSET } ?: return

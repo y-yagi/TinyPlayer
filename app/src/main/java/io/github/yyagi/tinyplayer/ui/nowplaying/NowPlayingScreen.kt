@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import io.github.yyagi.tinyplayer.ui.components.AlbumArtThumbnail
+import io.github.yyagi.tinyplayer.ui.components.BookmarksSheet
 import io.github.yyagi.tinyplayer.ui.components.SleepTimerDialog
 import io.github.yyagi.tinyplayer.ui.util.formatDurationMs
 
@@ -64,6 +66,8 @@ fun NowPlayingScreen(
     var isDragging by remember { mutableStateOf(false) }
     var dragPositionMs by remember { mutableFloatStateOf(0f) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
+    var showBookmarksSheet by remember { mutableStateOf(false) }
+    val bookmarks by viewModel.bookmarks.collectAsState()
 
     Box(
         modifier = Modifier.fillMaxSize().background(
@@ -85,6 +89,23 @@ fun NowPlayingScreen(
                     Icon(Icons.Filled.ArrowBack, contentDescription = "戻る")
                 }
 
+                Row(verticalAlignment = Alignment.Top) {
+                IconButton(
+                    onClick = { showBookmarksSheet = true },
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                ) {
+                    Icon(
+                        Icons.Filled.Bookmarks,
+                        contentDescription = "ブックマーク",
+                        tint = if (bookmarks.isNotEmpty()) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     IconButton(
                         onClick = { showSleepTimerDialog = true },
@@ -107,6 +128,7 @@ fun NowPlayingScreen(
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
+                }
                 }
             }
 
@@ -247,6 +269,21 @@ fun NowPlayingScreen(
                     )
                 }
             }
+        }
+
+        if (showBookmarksSheet) {
+            BookmarksSheet(
+                bookmarks = bookmarks,
+                currentPositionMs = state.positionMs,
+                canAdd = state.currentSongId != null,
+                onDismiss = { showBookmarksSheet = false },
+                onAdd = { viewModel.addBookmarkAtCurrentPosition() },
+                onPlay = { bookmark ->
+                    viewModel.playFromBookmark(bookmark)
+                    showBookmarksSheet = false
+                },
+                onDelete = { bookmark -> viewModel.deleteBookmark(bookmark) },
+            )
         }
 
         if (showSleepTimerDialog) {

@@ -141,7 +141,7 @@ fun TinyPlayerNavHost(
 
         composable(Destinations.NOW_PLAYING) {
             val viewModel: NowPlayingViewModel = viewModel(
-                factory = NowPlayingViewModel.factory(container.playerController),
+                factory = NowPlayingViewModel.factory(container.playerController, container.bookmarkRepository),
             )
             NowPlayingScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
         }

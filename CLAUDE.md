@@ -26,7 +26,7 @@ TinyPlayer is a local (offline) music player app. Single Gradle module (`:app`),
 ## Tech Stack
 
 - **Playback**: Media3 (`ExoPlayer` wrapped in a `MediaSessionService`, controlled from the UI via `MediaController`).
-- **Persistence**: Room, used only for playlists. Songs are never persisted — they're queried live from `MediaStore` each time. `SharedPreferences` (via `PlaybackStateStore`) remembers the last-played song/position and up to 10 recent per-song positions across process death.
+- **Persistence**: Room, used for playlists and bookmarks (bookmarks reference songs by MediaStore id). Songs are never persisted — they're queried live from `MediaStore` each time. `SharedPreferences` (via `PlaybackStateStore`) remembers the last-played song/position and up to 10 recent per-song positions across process death.
 - **Images**: Coil3 for album art.
 - **Navigation**: `navigation-compose`.
 - **DI**: No Hilt/Koin — a hand-rolled manual DI container (`AppContainer`).
@@ -39,11 +39,11 @@ TinyPlayer is a local (offline) music player app. Single Gradle module (`:app`),
 |---|---|
 | *(root)* | `MainActivity.kt`, `TinyPlayerApplication.kt` |
 | `data/` | `AppContainer.kt` — manual DI container |
-| `data/db/` | Room: `AppDatabase`, `PlaylistDao`, `PlaylistEntity`, `PlaylistSongCrossRef`, `PlaylistRepository` |
+| `data/db/` | Room: `AppDatabase` (with manual migrations), `PlaylistDao`, `PlaylistEntity`, `PlaylistSongCrossRef`, `PlaylistRepository`, `BookmarkEntity`, `BookmarkDao`, `BookmarkRepository` |
 | `data/song/` | `Song.kt` (domain model), `SongRepository.kt` (MediaStore queries) |
 | `media/` | `PlaybackService.kt` (MediaSessionService/ExoPlayer), `PlayerController.kt` (MediaController wrapper), `PlaybackStateStore.kt` (SharedPreferences-backed playback position persistence) |
 | `ui/artists/` | `ArtistsScreen`, `ArtistDetailScreen` |
-| `ui/components/` | Shared composables: `SongListItem`, `AlbumArtThumbnail`, `MiniPlayerBar`, `AddToPlaylistDialog`, `SleepTimerDialog` |
+| `ui/components/` | Shared composables: `SongListItem`, `AlbumArtThumbnail`, `MiniPlayerBar`, `AddToPlaylistDialog`, `SleepTimerDialog`, `BookmarksSheet` |
 | `ui/library/` | `LibraryScreen`, `LibraryViewModel` (shared by Library/Artists/ArtistDetail screens) |
 | `ui/navigation/` | `Destinations.kt`, `TinyPlayerNavHost.kt` |
 | `ui/nowplaying/` | `NowPlayingScreen`, `NowPlayingViewModel` |
