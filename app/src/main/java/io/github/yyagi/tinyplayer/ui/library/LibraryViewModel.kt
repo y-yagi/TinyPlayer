@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.github.yyagi.tinyplayer.data.db.BookmarkImportResult
 import io.github.yyagi.tinyplayer.data.db.BookmarkRepository
 import io.github.yyagi.tinyplayer.data.db.PlaylistEntity
 import io.github.yyagi.tinyplayer.data.db.PlaylistRepository
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.json.JSONException
 
 class LibraryViewModel(
     private val appContext: Context,
@@ -43,6 +45,25 @@ class LibraryViewModel(
             val playlistId = playlistRepository.createPlaylist(name)
             playlistRepository.addSong(playlistId, songId)
             onAdded(name)
+        }
+    }
+
+    fun exportBookmarks(onResult: (json: String, count: Int) -> Unit) {
+        viewModelScope.launch {
+            val (json, count) = bookmarkRepository.exportJson()
+            onResult(json, count)
+        }
+    }
+
+    /** [onResult] receives null when the file could not be parsed. */
+    fun importBookmarks(content: String, onResult: (BookmarkImportResult?) -> Unit) {
+        viewModelScope.launch {
+            val result = try {
+                bookmarkRepository.importJson(content)
+            } catch (e: JSONException) {
+                null
+            }
+            onResult(result)
         }
     }
 

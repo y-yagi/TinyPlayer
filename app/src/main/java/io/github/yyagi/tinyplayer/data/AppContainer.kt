@@ -19,5 +19,5 @@ class AppContainer(context: Context) {
     val songRepository: SongRepository by lazy { SongRepository() }
     val playerController: PlayerController by lazy { PlayerController(appContext, appScope, songRepository) }
     val playlistRepository: PlaylistRepository by lazy { PlaylistRepository(database.playlistDao(), songRepository) }
-    val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(database.bookmarkDao()) }
+    val bookmarkRepository: BookmarkRepository by lazy { BookmarkRepository(database.bookmarkDao(), songRepository) }
 }

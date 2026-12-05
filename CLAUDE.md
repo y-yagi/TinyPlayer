@@ -59,6 +59,7 @@ TinyPlayer is a local (offline) music player app. Single Gradle module (`:app`),
 - **`PlaybackStateStore`** (`media/PlaybackStateStore.kt`) — `SharedPreferences` wrapper persisting the last-played song/position and the recent per-song position map, so playback state survives process death.
 - **`SongRepository`** (`data/song/SongRepository.kt`) — queries songs from `MediaStore` on demand; no DB persistence.
 - **`PlaylistRepository`** (`data/db/PlaylistRepository.kt`) — combines Room DAO flows with `SongRepository.songs` to build playlist contents; also implements M3U playlist import and export (matching songs by file name).
+- **`BookmarkRepository`** (`data/db/BookmarkRepository.kt`) — per-song bookmarks (keyed by MediaStore id); also implements JSON export/import that identifies songs by file name, so bookmarks can move between devices (MediaStore ids differ per device).
 - **`TinyPlayerNavHost`** (`ui/navigation/TinyPlayerNavHost.kt`) — the Compose navigation graph; builds each screen's ViewModel via its `factory()`.
 - Every ViewModel follows the same pattern: dependencies passed directly to the constructor, with a companion `factory()` manually implementing `ViewModelProvider.Factory`.
 
